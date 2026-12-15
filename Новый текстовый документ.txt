@@ -66,3 +66,17 @@ mkdir -p src\types src\data src\context src\components
 npm run dev
 
 Создайте рядом файл src/components/MatchCard.tsx. пусть он принимает через props один объект match: Match, выводит сверху бейдж match.discipline и match.stage, в центре рендерит <ScoreBoard/> (пробрасывая туда teamA, teamB, scoreA, scoreB),   снизу показывает match.startTime  
+
+
+
+
+
+
+
+
+npm create vite@latest ny-wishes-ref -- --template react-ts
+cd ny-wishes-ref
+npm install
+npm run dev
+
+{current: значение}
