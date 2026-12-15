@@ -62,12 +62,53 @@ export function App(){
 
     const activeColor = GARLAND_COLORS[colorIndex];
 
-
   return (
     <main style={{
-      maxWidth: '640px', margin: '40px auto', padding: '0 16px'
+      maxWidth: '1000px', margin: '40px auto', padding: '0 16px'
     }}>
-
+      <header style={{
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+      }}>
+        <h1>Новогодний список желаний</h1>
+        <span style={{
+          width: 24, height: 24, borderRadius: '50%', backgroundColor: activeColor, display: 'inline-block', transition: '200ms ease'
+        }}/>
+      </header>
+      <section style={{marginTop: 20}}>
+        <button onClick={handleFocusInput}>Написать желание</button>
+        <button onClick={()=> setIntervalMs(250)}>
+          Гирлянда: быстро
+        </button>
+        <button onClick={()=> setIntervalMs(null)}>
+          Гирлянда: выключить
+        </button>
+        <button onClick={()=> setIntervalMs(800)}>
+          Гирлянда: нормально
+        </button>
+      </section>
+      <form onSubmit={handleAddWish} style={{
+        display: 'flex', gap: 10, marginTop: 20
+      }}>
+        <input ref={wishInput}
+               type='text'
+               value={draftText}
+               onChange={(e)=>setDraftText(e.target.value)} 
+        />
+        <select value={tag} onChange={(e)=>setTag(e.target.value as WishItem['tag'])}>
+          <option value='Учеба'>Учеба</option>
+          <option value='Путешествия'>Путешествия</option>
+          <option value='Семья'>Семья</option>
+        </select>
+        <button type='submit'>Добавить</button>
+      </form>
+      <ul style={{marginTop: 24, paddingLeft: 10}}>
+        {wishes.map((item)=>(
+          <li key={item.id} style={{marginBottom: 10}}>
+            <strong>[{item.tag}]</strong> {item.text}
+          </li>
+        ))}
+      </ul>
+      <div ref={listEndRef} />
     </main>
   );
 }
